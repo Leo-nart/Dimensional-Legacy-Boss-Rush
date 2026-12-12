@@ -17,3 +17,5 @@ Players who already have the page open see "new build available, reload" in the 
 (the game compares its BUILD with `version.json`).
 
 Saved progress lives in the player's browser (localStorage) and survives updates.
+
+Deployment-Test – Dimensional Legacy Boss Rush
