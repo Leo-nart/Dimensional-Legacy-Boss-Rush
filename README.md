@@ -18,4 +18,20 @@ Players who already have the page open see "new build available, reload" in the 
 
 Saved progress lives in the player's browser (localStorage) and survives updates.
 
-Deployment-Test – Dimensional Legacy Boss Rush
+## Online lobby list + international ranking (optional backend)
+The game works without a backend (room codes + local ranking). For the public lobby list and the
+international "fastest run" ranking you need a tiny database. Free option: Firebase Realtime Database.
+1. console.firebase.google.com > create project > Build > Realtime Database > create (any region).
+2. Rules tab, paste:
+```
+{"rules":{".read":true,
+ "lb":{".indexOn":["t"],".write":true},
+ "rooms":{".indexOn":["ts"],".write":true}}}
+```
+   (Open write access means anyone could post fake times. For a serious ranking, add a small
+   server that validates runs. Start with this to test.)
+3. Copy the database URL (https://YOUR-PROJECT-default-rtdb.<region>.firebasedatabase.app).
+4. In `index.html` find `const NETDB='';` and put the URL between the quotes. Commit + push.
+5. Open the game: ONLINE shows the lobby list, RANKING shows the international ranking.
+
+Rooms older than 30 s disappear automatically (hosts refresh every 10 s).
